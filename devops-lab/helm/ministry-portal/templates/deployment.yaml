@@ -1,29 +1,26 @@
 apiVersion: apps/v1
 kind: Deployment
+
 metadata:
-  name: {{ .Release.Name }}
-  namespace: {{ .Release.Namespace }}
+  name: ministry-portal
+
 spec:
-  replicas: {{ .Values.replicaCount }}
+  replicas: 1
+
   selector:
     matchLabels:
-      app: {{ .Release.Name }}
+      app: ministry-portal
+
   template:
     metadata:
       labels:
-        app: {{ .Release.Name }}
+        app: ministry-portal
+
     spec:
       containers:
         - name: ministry-portal
-          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
-          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          image: ministry-portal:ci
+          imagePullPolicy: Never
+
           ports:
-            - containerPort: {{ .Values.containerPort }}
-          resources:
-            {{- toYaml .Values.resources | nindent 12 }}
-          readinessProbe:
-            {{- toYaml .Values.readinessProbe | nindent 12 }}
-          livenessProbe:
-            {{- toYaml .Values.livenessProbe | nindent 12 }}
-          securityContext:
-            {{- toYaml .Values.securityContext | nindent 12 }}
+            - containerPort: 8000
