@@ -1,6 +1,18 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# Generated monitoring files
+devops-lab/monitoring/**/rendered*.yaml
+devops-lab/monitoring/**/candidate-*.yml
+
+# Python
 __pycache__/
 *.pyc
-.venv/
-logs/
 
-security-reports/
+# Temporary files
+*.tmp
+*.log
