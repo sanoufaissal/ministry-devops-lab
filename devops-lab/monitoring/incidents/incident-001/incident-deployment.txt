@@ -1,0 +1,31 @@
+Name:                   ministry-portal
+Namespace:              portal-lab
+CreationTimestamp:      Thu, 03 Dec 2026 17:18:59 +0000
+Labels:                 <none>
+Annotations:            argocd.argoproj.io/tracking-id: ministry-portal-gitops:apps/Deployment:portal-lab/ministry-portal
+                        deployment.kubernetes.io/revision: 1
+Selector:               app=ministry-portal
+Replicas:               1 desired | 1 updated | 1 total | 1 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=ministry-portal
+  Containers:
+   ministry-portal:
+    Image:         ministry-portal:ci
+    Port:          8000/TCP
+    Host Port:     0/TCP
+    Environment:   <none>
+    Mounts:        <none>
+  Volumes:         <none>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  <none>
+NewReplicaSet:   ministry-portal-6fdcffd46d (1/1 replicas created)
+Events:          <none>

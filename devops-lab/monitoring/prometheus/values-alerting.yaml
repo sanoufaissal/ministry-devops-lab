@@ -1,0 +1,70 @@
+serverFiles:
+  alerting_rules.yml:
+    groups:
+    - name: ministry-portal-alerts
+      interval: 30s
+      rules:
+      - alert: MinistryPortalDown
+        expr: probe_success{job="blackbox-ministry-portal"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: operations
+        annotations:
+          summary: Portal unavailable
+          description: Portal unavailable ({{ $labels.instance }})
+          action: Check pods, services and endpoints
+      - alert: MinistryPortalProbeMissing
+        expr: absent_over_time(probe_success{job="blackbox-ministry-portal",environment="portal-lab"}[2m])
+          or absent_over_time(probe_success{job="blackbox-ministry-portal",environment="gitops-lab"}[2m])
+        labels:
+          severity: critical
+          team: operations
+        annotations:
+          summary: Probe data missing
+          description: Probe data missing ({{ $labels.instance }})
+          action: Check exporter and scrape configuration
+      - alert: MinistryPortalSlowResponse
+        expr: (probe_duration_seconds{job="blackbox-ministry-portal"} > 0.5) and (probe_success{job="blackbox-ministry-portal"}
+          == 1)
+        for: 2m
+        labels:
+          severity: warning
+          team: operations
+        annotations:
+          summary: Probe exceeds 500ms
+          description: Probe exceeds 500ms ({{ $labels.instance }})
+          action: Investigate latency
+      - alert: MinistryPortalLowAvailability
+        expr: avg_over_time(probe_success{job="blackbox-ministry-portal"}[5m]) * 100
+          < 99.9
+        for: 1m
+        labels:
+          severity: warning
+          team: operations
+        annotations:
+          summary: Five-minute availability below 99.9%
+          description: Five-minute availability below 99.9% ({{ $labels.instance }})
+          action: Review recent failures
+      - alert: MinistryPortalReplicaMismatch
+        expr: kube_deployment_status_replicas_available{deployment="ministry-portal",namespace=~"portal-lab|gitops-lab"}
+          < kube_deployment_spec_replicas{deployment="ministry-portal",namespace=~"portal-lab|gitops-lab"}
+        for: 2m
+        labels:
+          severity: warning
+          team: operations
+        annotations:
+          summary: Available replicas below desired
+          description: Available replicas below desired ({{ $labels.namespace }}/{{
+            $labels.deployment }})
+          action: Inspect deployment events
+      - alert: MonitoringTargetDown
+        expr: up == 0
+        for: 2m
+        labels:
+          severity: warning
+          team: operations
+        annotations:
+          summary: Scrape target down
+          description: Scrape target down ({{ $labels.instance }})
+          action: Check target connectivity

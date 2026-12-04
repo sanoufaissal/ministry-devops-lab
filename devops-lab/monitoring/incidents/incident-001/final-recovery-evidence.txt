@@ -1,0 +1,42 @@
+ven. 04 déc. 2026 06:06:42 UTC
+=== PORTAL-LAB ===
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+ministry-portal   1/1     1            1           24m
+=== GITOPS-LAB ===
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+ministry-portal   1/1     1            1           55m
+=== PROMETHEUS PROBES ===
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "__name__": "probe_success",
+          "application": "ministry-portal",
+          "environment": "portal-lab",
+          "instance": "http://ministry-portal-service.portal-lab.svc.cluster.local/health",
+          "job": "blackbox-ministry-portal"
+        },
+        "value": [
+          1796364402.855,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "probe_success",
+          "application": "ministry-portal",
+          "environment": "gitops-lab",
+          "instance": "http://ministry-portal-service.gitops-lab.svc.cluster.local/health",
+          "job": "blackbox-ministry-portal"
+        },
+        "value": [
+          1796364402.855,
+          "1"
+        ]
+      }
+    ]
+  }
+}
