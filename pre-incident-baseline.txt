@@ -1,0 +1,27 @@
+ven. 04 déc. 2026 05:46:13 UTC
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/ministry-portal   1/1     1            1           3m45s
+deployment.apps/nginx-demo        1/1     1            1           2d19h
+
+NAME                                   READY   STATUS      RESTARTS        AGE
+pod/curl-test                          0/1     Completed   0               14h
+pod/ministry-portal-6fdcffd46d-jfnmm   1/1     Running     0               3m45s
+pod/nginx-demo-74b4649967-8qm4m        1/1     Running     1 (2d13h ago)   2d19h
+
+NAME                              TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/ministry-portal-service   ClusterIP   10.43.253.235   <none>        80/TCP    3m45s
+service/nginx-service             ClusterIP   10.43.179.230   <none>        80/TCP    2d19h
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/ministry-portal   1/1     1            1           34m
+
+NAME                                   READY   STATUS    RESTARTS   AGE
+pod/ministry-portal-6fdcffd46d-wpfgj   1/1     Running   0          34m
+
+NAME                              TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+service/ministry-portal-service   ClusterIP   10.43.65.107   <none>        80/TCP    34m
+NAME                                                     READY   STATUS    RESTARTS   AGE
+blackbox-prometheus-blackbox-exporter-6c555bbfcb-9v86n   1/1     Running   0          28h
+grafana-646b4f97f6-4j7vp                                 1/1     Running   0          151m
+prometheus-alertmanager-0                                2/2     Running   0          29h
+prometheus-kube-state-metrics-78867699cd-dx5wv           1/1     Running   0          29h
+prometheus-server-56468dd7d5-4snxp                       2/2     Running   0          29h
